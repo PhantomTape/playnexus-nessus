@@ -1,0 +1,269 @@
+.scan-panel {
+  padding: 28px;
+  overflow-y: auto;
+  max-height: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.panel-title {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 28px;
+  text-align: center;
+  font-family: 'Audiowide', sans-serif;
+  letter-spacing: 4px;
+}
+
+.scan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-label {
+  font-size: 14px;
+  color: rgba(0, 255, 65, 0.95);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.radar-input {
+  padding: 14px 18px;
+  background: rgba(0, 8, 20, 0.9);
+  border: 1.5px solid rgba(0, 255, 65, 0.5);
+  border-radius: 10px;
+  color: #00ff41;
+  font-size: 14px;
+  font-family: 'Share Tech Mono', monospace;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.radar-input:focus {
+  outline: none;
+  border-color: rgba(0, 255, 65, 0.9);
+  box-shadow: 
+    0 0 30px rgba(0, 255, 65, 0.6),
+    inset 0 0 25px rgba(0, 255, 65, 0.1);
+  background: rgba(0, 8, 20, 0.95);
+}
+
+.radar-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.radar-select {
+  cursor: pointer;
+}
+
+.radar-select option {
+  background: #000814;
+  color: #00ff41;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: rgba(0, 255, 65, 0.95);
+  font-size: 14px;
+  font-family: 'Share Tech Mono', monospace;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  border: 1.5px solid transparent;
+}
+
+.checkbox-label:hover {
+  background: rgba(0, 255, 65, 0.12);
+  border-color: rgba(0, 255, 65, 0.4);
+}
+
+.radar-checkbox {
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  background: rgba(0, 8, 20, 0.9);
+  border: 2px solid rgba(0, 255, 65, 0.6);
+  border-radius: 5px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+}
+
+.radar-checkbox:checked {
+  background: rgba(0, 255, 65, 0.25);
+  border-color: #00ff41;
+  box-shadow: 
+    0 0 25px rgba(0, 255, 65, 0.8),
+    inset 0 0 15px rgba(0, 255, 65, 0.2);
+}
+
+.radar-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #00ff41;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(0, 255, 65, 0.9);
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  background: rgba(0, 8, 20, 0.9);
+  border-radius: 12px;
+  border: 1.5px solid rgba(0, 255, 65, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.progress-bar {
+  flex: 1;
+  height: 12px;
+  background: rgba(0, 8, 20, 0.95);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid rgba(0, 255, 65, 0.4);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #00ff41 0%,
+    #00cc33 50%,
+    #00ff41 100%
+  );
+  border-radius: 6px;
+  transition: width 0.3s ease;
+  box-shadow: 
+    0 0 25px rgba(0, 255, 65, 0.9),
+    inset 0 0 10px rgba(255, 255, 255, 0.25);
+  animation: progress-radar 2.5s ease-in-out infinite;
+}
+
+@keyframes progress-radar {
+  0%, 100% { 
+    box-shadow: 
+      0 0 25px rgba(0, 255, 65, 0.9),
+      inset 0 0 10px rgba(255, 255, 255, 0.25);
+  }
+  50% { 
+    box-shadow: 
+      0 0 40px rgba(0, 255, 65, 1),
+      inset 0 0 15px rgba(255, 255, 255, 0.35);
+  }
+}
+
+.progress-text {
+  font-size: 14px;
+  color: #00ff41;
+  font-weight: 400;
+  min-width: 55px;
+  text-align: right;
+  font-family: 'Share Tech Mono', monospace;
+  text-shadow: 0 0 15px rgba(0, 255, 65, 0.9);
+}
+
+.scan-button {
+  padding: 18px 36px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 65, 0.25),
+    rgba(0, 200, 50, 0.2)
+  );
+  border: 2px solid rgba(0, 255, 65, 0.7);
+  border-radius: 12px;
+  color: #00ff41;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: 'Audiowide', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 0 30px rgba(0, 255, 65, 0.5),
+    inset 0 0 25px rgba(0, 255, 65, 0.12);
+}
+
+.scan-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 255, 65, 0.6),
+    rgba(0, 200, 50, 0.5)
+  );
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.scan-button:hover::before {
+  width: 450px;
+  height: 450px;
+}
+
+.scan-button:hover {
+  border-color: rgba(0, 255, 65, 1);
+  box-shadow: 
+    0 0 60px rgba(0, 255, 65, 0.9),
+    inset 0 0 40px rgba(0, 255, 65, 0.2);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.scan-button.pulsing {
+  animation: button-radar 2.5s ease-in-out infinite;
+}
+
+@keyframes button-radar {
+  0%, 100% {
+    box-shadow: 
+      0 0 35px rgba(0, 255, 65, 0.7),
+      inset 0 0 25px rgba(0, 255, 65, 0.15);
+    border-color: rgba(0, 255, 65, 0.9);
+  }
+  50% {
+    box-shadow: 
+      0 0 70px rgba(0, 255, 65, 1),
+      inset 0 0 50px rgba(0, 255, 65, 0.3);
+    border-color: #00ff41;
+  }
+}
+
+.scan-button:active {
+  transform: translateY(0);
+}
